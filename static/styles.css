@@ -20,6 +20,12 @@ h1 {
     box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
 }
 
+#posts-list {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;  
+}
+
 .post h2 {
     margin-top: 0;
 }

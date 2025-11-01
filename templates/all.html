@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Posts</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> | 
+        <a href="/new">New</a> | 
+        <a href="/all">All</a>
+    </nav>
+
+    <h1>All Posts</h1>
+
+    <!-- Search input -->
+    <input type="text" id="search" placeholder="Search..." value="{{ search_string }}">
+
+    <!-- Posts list -->
+    <ul id="posts-list">
+        {% for post in posts %}
+        <div class="post">
+            <h2>
+                <a href="{{ url_for('view_post', post_id=post[0]) }}">{{ post[1] }}</a>
+            </h2>
+            <small>{{ post[3] }}</small>
+
+            <!-- Edit button -->
+            <a href="{{ url_for('edit_post', post_id=post[0]) }}">Edit</a>
+        </div>
+        {% endfor %}
+
+    </ul>
+
+    <!-- Live search script -->
+    <script>
+        const searchInput = document.getElementById('search');
+        const postsList = document.getElementById('posts-list');
+
+        searchInput.addEventListener('input', async () => {
+            const query = searchInput.value;
+            const response = await fetch(`/search_posts?query=${encodeURIComponent(query)}`);
+            const posts = await response.json();
+
+            postsList.innerHTML = '';
+
+            if (posts.length === 0) {
+                postsList.innerHTML = '<div class="post">No posts found.</div>';
+                return;
+            }
+
+            posts.forEach(post => {
+                const div = document.createElement('div');
+                div.classList.add('post'); // match the static post class
+                div.innerHTML = `
+                    <h2>
+                        <a href="/post/${post.id}">${post.title}</a>
+                    </h2>
+                    <small>${post.date}</small>
+                    <a href="/edit/${post.id}">Edit</a>
+                `;
+
+                postsList.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>
