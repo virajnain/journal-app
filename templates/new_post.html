@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Post</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+    <h1>Create a New Entry</h1>
+    <form action="/add" method="post">
+        <p>
+            <label>Title:</label><br>
+            <input type="text" name="title" required>
+        </p>
+        <p>
+            <label>Content (Markdown allowed):</label><br>
+            <textarea name="content" rows="10" cols="50" required></textarea>
+        </p>
+        <p>
+            <button type="submit">Add Post</button>
+        </p>
+    </form>
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>
