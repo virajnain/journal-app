@@ -1,0 +1,9 @@
+blog.db
+.venv/
+venv/
+env/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
